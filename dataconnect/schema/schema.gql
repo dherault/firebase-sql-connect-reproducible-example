@@ -1,0 +1,11 @@
+enum PostType {
+  ARTICLE
+  IMAGE
+}
+
+type Post @table {
+  id: UUID! @default(expr: "uuidV4()")
+  content: String!
+  type: PostType!
+  createdAt: Timestamp! @default(expr: "request.time")
+}

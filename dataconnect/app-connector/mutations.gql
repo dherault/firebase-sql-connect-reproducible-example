@@ -1,0 +1,3 @@
+mutation CreatePost($content: String!, $type: PostType!) @auth(level: PUBLIC) {
+  post_insert(data: { content: $content, type: $type })
+}

@@ -1,0 +1,8 @@
+query ListPostsByType($type: PostType!) @auth(level: PUBLIC) {
+  posts(where: { type: { eq: $type } }, orderBy: [{ createdAt: DESC }]) {
+    id
+    content
+    type
+    createdAt
+  }
+}

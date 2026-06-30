@@ -1,4 +1,4 @@
-connectorId: example
+connectorId: app-connector
 generate:
   javascriptSdk:
     - outputDir: ../../src/dataconnect-generated
