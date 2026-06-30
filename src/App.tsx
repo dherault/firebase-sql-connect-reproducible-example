@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { PostType } from '@dataconnect/generated'
-import { useCreatePost, useListPostsByType } from '@dataconnect/generated/react'
+import { listPostsByTypeRef, PostType } from '@dataconnect/generated'
+import { useCreatePost } from '@dataconnect/generated/react'
+import useDatabaseSubscribe from './useDatabaseSubscribe'
 
 const POST_TYPES: PostType[] = [PostType.ARTICLE, PostType.IMAGE]
 
@@ -15,7 +16,8 @@ function randomContent(type: PostType): string {
 function App() {
   const [type, setType] = useState<PostType>(PostType.ARTICLE)
 
-  const { data, isLoading, error } = useListPostsByType({ type })
+  const listPostByTypeRef = listPostsByTypeRef({ type })
+  const { data, loading, error } = useDatabaseSubscribe(listPostByTypeRef)
 
   const createPost = useCreatePost()
 
@@ -48,7 +50,7 @@ function App() {
         </button>
       </div>
 
-      {isLoading && <p>Loading…</p>}
+      {loading && <p>Loading…</p>}
       {error && <p className="error">Error: {error.message}</p>}
 
       <ul className="posts">
@@ -62,7 +64,7 @@ function App() {
           </li>
         ))}
 
-        {!isLoading && posts.length === 0 && (
+        {!loading && posts.length === 0 && (
           <li className="empty">No {type} posts yet.</li>
         )}
       </ul>

@@ -1,4 +1,9 @@
-query ListPostsByType($type: PostType!) @auth(level: PUBLIC) {
+query ListPostsByType($type: PostType!) @auth(level: PUBLIC)
+  @refresh(onMutationExecuted: {
+    operation: "CreatePost",
+    condition: "mutation.variables.type == request.variables.type"
+  })
+{
   posts(where: { type: { eq: $type } }, orderBy: [{ createdAt: DESC }]) {
     id
     content
