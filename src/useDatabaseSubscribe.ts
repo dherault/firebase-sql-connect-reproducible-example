@@ -1,5 +1,5 @@
-import { type DataConnectError, type QueryRef, executeQuery, subscribe } from 'firebase/data-connect'
-import { useCallback, useEffect, useState } from 'react'
+import { type DataConnectError, type QueryRef, subscribe } from 'firebase/data-connect'
+import { useEffect, useState } from 'react'
 
 function useDatabaseSubscribe<Data, Variables>(queryRef: QueryRef<Data, Variables>, enabled = true) {
   const [loading, setLoading] = useState(enabled)
@@ -27,17 +27,10 @@ function useDatabaseSubscribe<Data, Variables>(queryRef: QueryRef<Data, Variable
     queryRef,
   ])
 
-  const refetch = useCallback(async () => {
-    await executeQuery(queryRef, { fetchPolicy: 'SERVER_ONLY' })
-  }, [
-    queryRef,
-  ])
-
   return {
     data,
     loading,
     error,
-    refetch,
   }
 }
 
